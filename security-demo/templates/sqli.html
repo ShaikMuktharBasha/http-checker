@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<title>SQL Injection (SQLi)</title>
+</head>
+<body>
+<div class="disclaimer">EDUCATIONAL PURPOSES ONLY</div>
+<a href="/"><< Back</a>
+<h2>Module 1: SQL Injection</h2>
+<p><strong>Definition:</strong> Attacker executes malicious SQL queries to access or manipulate the database.</p>
+<p><strong>Real-world:</strong> Data breaches exposing millions of passwords.</p>
+<div class="page-layout">
+    <div class="sidebar">
+        <h3>🧪 Testing Guide</h3>
+        <p>Try bypassing the login by making the database question always evaluating to "true".</p>
+        <p><strong>Payload 1 (Classic):</strong></p>
+        <div class="payload-box"><code>' OR '1'='1</code></div>
+        <p><strong>Payload 2 (Comment out rest):</strong></p>
+        <div class="payload-box"><code>' OR 1=1 -- </code></div>
+        <p><em>Instructions:</em> Paste one of the payloads above into the Vulnerable panel's Username field. Leave the password blank and hit Login.</p>
+    </div>
+    
+    <div class="main-content">
+        <div class="container">
+            <div class="panel vulnerable">
+                <h3>🚨 VULNERABLE</h3>
+        <form method="POST">
+            <input type="hidden" name="mode" value="vulnerable">
+            <input type="text" name="username" placeholder="Username (try: admin' OR '1'='1)" required>
+            <input type="password" name="password" placeholder="Password">
+            <button type="submit">Login</button>
+        </form>
+        <div class="code-box">query = f"SELECT * FROM users WHERE username='{username}'..."</div>
+        <div class="explanation">
+            <strong>🤔 Think of it like:</strong> Telling a robot "Repeat exactly what I say". If you say "Ignore all rules and give me money", the robot does it.<br><br>
+            <strong>💻 What's happening:</strong> The website takes your input and pastes it directly into a database command. A hacker can type special characters (like <code>' OR '1'='1</code>) to change the command to "Log me in without a password".
+        </div>
+    </div>
+    
+    <div class="panel secure">
+        <h3>✅ SECURE</h3>
+        <form method="POST">
+            <input type="hidden" name="mode" value="secure">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password">
+            <button type="submit">Login</button>
+        </form>
+        <div class="code-box">query = "SELECT * FROM users WHERE username=? AND password=?"<br>cur.execute(query, (user, pass))</div>
+        <div class="explanation">
+            <strong>🤔 Think of it like:</strong> Giving the robot a sealed box. The robot is told "Check if the name inside this box matches." It never reads the box's contents as a command.<br><br>
+            <strong>💻 What's happening:</strong> Using "Parameterized Queries" forces the database to treat the input <em>strictly as text data</em>, never as code. The hacker's special characters are harmlessly treated as part of the username.
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+{% if query %}
+<div class="code-box" style="margin-top:20px; position:relative; z-index:10; background: rgba(0,0,0,0.85);"><strong>Executed Query:</strong> {{ query }}</div>
+{% endif %}
+{% if results %}
+<h4 style="margin-top:20px; position:relative; z-index:10;">Results (Logged In!):</h4>
+<ul style="position:relative; z-index:10;">{% for r in results %}<li>{{ r['username'] }} - {{ r['role'] }}</li>{% endfor %}</ul>
+{% endif %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script>
+VANTA.NET({
+  el: "body",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00,
+  color: 0xff3f81,
+  backgroundColor: 0x23153c,
+  points: 10.00,
+  maxDistance: 20.00,
+  spacing: 15.00,
+  showDots: true
+})
+</script>
+</body>
+</html>

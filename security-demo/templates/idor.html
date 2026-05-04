@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<title>Insecure Direct Object Reference (IDOR)</title>
+</head>
+<body>
+<div class="disclaimer">EDUCATIONAL PURPOSES ONLY</div>
+<a href="/"><< Back</a>
+<h2>Module 5: IDOR</h2>
+<p><strong>Definition:</strong> Application provides direct access to objects based on user-supplied input without authorization checks.</p>
+<p><strong>Real-world:</strong> Viewing other users' private receipts or messages by changing a number in the URL.</p>
+<div class="page-layout">
+    <div class="sidebar">
+        <h3>🧪 Testing Guide</h3>
+        <p>Change the numbers in the browser address bar to steal data.</p>
+        <p><em>Instructions:</em> After clicking one of the links to view a profile, look up at the URL in your browser's address bar. Find where it says <code>user_id=1</code> and change it to <code>user_id=2</code> and press Enter.</p>
+        <p><strong>What to watch:</strong> The Vulnerable side will cheerfully show you User 2's data. The Secure side will enforce access controls and block you with a 403 error.</p>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="panel vulnerable">
+                <h3>🚨 VULNERABLE</h3>
+        <p>Assume you are logged in as User ID 1. Try viewing User ID 2.</p>
+        <div style="margin-bottom: 20px;">
+            <a href="/idor?mode=vulnerable&user_id=1" style="color:white; display:block;">View My Profile (ID=1)</a>
+            <a href="/idor?mode=vulnerable&user_id=2" style="color:var(--vuln); display:block;">View Other Profile (ID=2)</a>
+        </div>
+        <div class="code-box">user_id = request.args.get('user_id')<br>db.execute("SELECT * FROM users WHERE id=?", (user_id,))</div>
+        <div class="explanation">
+            <strong>🤔 Think of it like:</strong> A coat check where the attendant gives you whatever coat matches the number you say out loud, without checking if you actually hold the matching ticket. You just say "Coat #5" and steal it.<br><br>
+            <strong>💻 What's happening:</strong> By simply changing the number in the webpage address bar from <code>user_id=1</code> to <code>user_id=2</code>, the database fetches and serves the data of user #2, completely trusting the number provided by the user.
+        </div>
+    </div>
+    
+    <div class="panel secure">
+        <h3>✅ SECURE</h3>
+        <p>Assume you are logged in as User ID 1. Try viewing User ID 2.</p>
+        <div style="margin-bottom: 20px;">
+            <a href="/idor?mode=secure&user_id=1" style="color:white; display:block;">View My Profile (ID=1)</a>
+            <a href="/idor?mode=secure&user_id=2" style="color:var(--sec); display:block;">View Other Profile (ID=2)</a>
+        </div>
+        <div class="code-box">if session['user_id'] != request.args.get('user_id'):<br>&nbsp;&nbsp;abort(403)</div>
+        <div class="explanation">
+            <strong>🤔 Think of it like:</strong> The coat check attendant requiring you to physically hand over your matching ticket. "You asked for coat #2, but your ticket is for coat #1. Access Denied."<br><br>
+            <strong>💻 What's happening:</strong> The website checks if the <code>user_id</code> stored deeply in your logged-in session actually matches the <code>user_id</code> you are trying to view in the URL. If they don't match, it blocks the page delivery.
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+{% if message %}
+<div class="code-box" style="margin-top:20px; position:relative; z-index:10; background: rgba(0,0,0,0.85);">
+    <strong>Status:</strong> {{ message }}<br>
+    {% if data %}
+    <strong>Profile Data:</strong> username={{ data }}
+    {% endif %}
+</div>
+{% endif %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script>
+VANTA.NET({
+  el: "body",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00,
+  color: 0xff3f81,
+  backgroundColor: 0x23153c,
+  points: 10.00,
+  maxDistance: 20.00,
+  spacing: 15.00,
+  showDots: true
+})
+</script>
+</body>
+</html>

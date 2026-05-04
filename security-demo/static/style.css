@@ -1,0 +1,23 @@
+:root { --bg: transparent; --text: #e0e0e0; --vuln: #ff4c4c; --sec: #4caf50; --panel: #2d2d2d; }
+body { color: var(--text); font-family: monospace; margin: 0; padding: 20px; position: relative; z-index: 10; min-height: 100vh; box-sizing: border-box; background-color: #23153c; }
+h1, h2, h3 { text-align: center; }
+.disclaimer { background: #ffaa00; color: #000; padding: 10px; text-align: center; font-weight: bold; }
+.nav { display: flex; justify-content: center; gap: 15px; margin: 20px 0; flex-wrap: wrap; }
+.nav a { color: #fff; text-decoration: none; background: #333; padding: 10px 15px; border-radius: 5px; }
+.nav a:hover { background: #555; }
+.container { display: flex; gap: 20px; }
+.page-layout { display: flex; gap: 20px; align-items: flex-start; margin-top: 20px; position: relative; z-index: 10; }
+.main-content { flex: 3; display: flex; flex-direction: column; gap: 20px; }
+.sidebar { flex: 1; background: var(--panel); padding: 20px; border-radius: 8px; border-top: 5px solid #00e5ff; }
+.sidebar h3 { margin-top: 0; color: #00e5ff; }
+.payload-box { background: #000; padding: 10px; margin: 10px 0; font-family: monospace; }
+.payload-box code { color: #ffaa00; }
+.panel { flex: 1; background: var(--panel); padding: 20px; border-radius: 8px; border-top: 5px solid #555; }
+.panel.vulnerable { border-color: var(--vuln); }
+.panel.secure { border-color: var(--sec); }
+input, button { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; background: #444; color: #fff; border: 1px solid #666; }
+button { cursor: pointer; font-weight: bold; }
+.vulnerable button { background: var(--vuln); }
+.secure button { background: var(--sec); }
+.code-box { background: #000; padding: 10px; overflow-x: auto; font-size: 0.9em; }
+.explanation { margin-top: 20px; font-size: 0.9em; color: #bbb; border-left: 3px solid #666; padding-left: 10px; }

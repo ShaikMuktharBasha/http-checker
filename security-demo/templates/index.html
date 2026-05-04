@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<title>Security Demo Dashboard</title>
+</head>
+<body>
+<div class="disclaimer">⚠️ EDUCATIONAL PURPOSES ONLY - DO NOT USE IN PRODUCTION</div>
+<h1>Vulnerable vs Secure Web App Demo</h1>
+<div class="nav">
+    <a href="/sqli">SQL Injection</a>
+    <a href="/xss">XSS</a>
+    <a href="/auth">Broken Auth</a>
+    <a href="/csrf">CSRF</a>
+    <a href="/idor">IDOR</a>
+</div>
+<div class="page-layout" style="justify-content: center;">
+    <div class="panel" style="max-width: 600px; text-align: center; border-top-color: #ff3f81;">
+        <h3 style="color: #ff3f81;">Welcome to the Security Playground</h3>
+        <p>This interactive dashboard demonstrates the OWASP Top 5 web vulnerabilities.</p>
+        <p>Select a module from the navigation menu above. You will see side-by-side comparisons of <span style="color: var(--vuln); font-weight: bold;">bad code</span> vs <span style="color: var(--sec); font-weight: bold;">good code</span>.</p>
+        <p>A testing guide is provided on every page so you can act like an attacker and safely watch how the different applications respond.</p>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script>
+VANTA.NET({
+  el: "body",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00,
+  color: 0xff3f81,
+  backgroundColor: 0x23153c,
+  points: 10.00,
+  maxDistance: 20.00,
+  spacing: 15.00,
+  showDots: true
+})
+</script>
+</body>
+</html>

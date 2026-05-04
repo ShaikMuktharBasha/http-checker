@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<title>Broken Authentication</title>
+</head>
+<body>
+<div class="disclaimer">EDUCATIONAL PURPOSES ONLY</div>
+<a href="/"><< Back</a>
+<h2>Module 3: Broken Authentication</h2>
+<p><strong>Definition:</strong> Flaws in authentication mechanisms allow attackers to compromise passwords or session tokens.</p>
+<p><strong>Real-world:</strong> Credential stuffing attacks bypassing login without rate limits.</p>
+<div class="page-layout">
+    <div class="sidebar">
+        <h3>🧪 Testing Guide</h3>
+        <p>Try testing the rate limiter (or lack thereof).</p>
+        <p><strong>Valid Admin Account:</strong></p>
+        <div class="payload-box">User: <code>admin</code><br>Pass: <code>password123</code></div>
+        <p><em>Instructions:</em> Try logging into the Vulnerable panel with the wrong password 10 times. Notice it never stops you. Now try logging into the Secure panel with the wrong password 3 times and see what happens (Account Lockout).</p>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="panel vulnerable">
+                <h3>🚨 VULNERABLE</h3>
+        <form method="POST">
+            <input type="hidden" name="mode" value="vulnerable">
+            <input type="text" name="username" placeholder="Username (admin)" required>
+            <input type="password" name="password" placeholder="Password (supersecret123)" required>
+            <button type="submit">Login</button>
+        </form>
+        <div class="code-box">session['user'] = username<br># Plaintext password DB check</div>
+        <div class="explanation">
+            <strong>🤔 Think of it like:</strong> A nightclub where the bouncer lets you guess the password as many times as you want, and your VIP pass is just a sticky note with your name on it.<br><br>
+            <strong>💻 What's happening:</strong> No rate limiting gives hackers infinite guesses to crack passwords using bots. Passwords are saved in plain text meaning anyone with database access sees them. Session identifiers are predictable instead of random.
+        </div>
+    </div>
+    
+    <div class="panel secure">
+        <h3>✅ SECURE</h3>
+        <form method="POST">
+            <input type="hidden" name="mode" value="secure">
+            <input type="text" name="username" placeholder="Username (admin)" required>
+            <input type="password" name="password" placeholder="Password (password123)" required>
+            <button type="submit">Login</button>
+        </form>
+        <div class="code-box">session.regenerate()<br>bcrypt.checkpw(password, hash)</div>
+        <div class="explanation">
+            <strong>🤔 Think of it like:</strong> A smart bouncer that kicks you out after 3 wrong guesses, stores passwords only as scrambled unreadable puzzles (hashes), and gives you an uncopyable VIP badge.<br><br>
+            <strong>💻 What's happening:</strong> Rate limiting stops bot guessing. <code>bcrypt</code> hashing scrambles passwords so safely that even the site's database admins can't read the passwords.
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+{% if message %}
+<div class="code-box" style="margin-top:20px; text-align:center; font-size:1.2em;">
+    <strong>{{ message }}</strong>
+</div>
+{% endif %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script>
+VANTA.NET({
+  el: "body",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00,
+  color: 0xff3f81,
+  backgroundColor: 0x23153c,
+  points: 10.00,
+  maxDistance: 20.00,
+  spacing: 15.00,
+  showDots: true
+})
+</script>
+</body>
+</html>
